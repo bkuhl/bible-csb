@@ -87,7 +87,7 @@ class BookGenerator
         $text = preg_replace('/[\x{202F}\x{00A0}\x{2000}-\x{200B}\x{205F}\x{3000}]/u', ' ', $text);
         // Clean up whitespace
         $text = trim(preg_replace('/\s+/', ' ', $text));
-        return $text;
+        return $this->renderTableBreaks($text);
     }
 
     private string $pendingPrefix = '';
@@ -154,6 +154,21 @@ class BookGenerator
             $verses[$number] = '';
             $verseToSection[$number] = $sectionIndex;
         }
+    }
+
+    // Placeholders survive whitespace normalisation, then become "\n" and "\t" so tables keep their layout.
+    private const ROW_BREAK = "\x01";
+    private const CELL_BREAK = "\x02";
+
+    private function renderTableBreaks(string $text): string
+    {
+        $text = preg_replace('/ *([\x01\x02]) */', '$1', $text);
+        // A row whose first cell is empty continues the line before it (1 Chr 25:9).
+        $text = str_replace("\x01\x02\x02", "\x02", $text);
+        $text = preg_replace('/\x01[\x01\x02]*/', "\x01", $text);
+        $text = preg_replace('/\x02+/', "\x02", $text);
+        $text = trim($text, "\x01\x02 ");
+        return strtr($text, [self::ROW_BREAK => "\n", self::CELL_BREAK => "\t"]);
     }
 
     private const SKIPPED_ELEMENTS = ['sup', 'psalm', 'speaker', 'supertitle', 'note', 'notereference', 'hr'];
@@ -232,6 +247,9 @@ class BookGenerator
         [$open, $close] = match (true) {
             $name === 'span' && $node->getAttribute('class') === 'smallcaps' => ['<span class="smallcaps">', '</span>'],
             $name === 'otquote' => ['<otquote>', '</otquote>'],
+            $name === 'listtable' => [self::ROW_BREAK, self::ROW_BREAK],
+            $name === 'row' => [self::ROW_BREAK, ''],
+            $name === 'cell' => [self::CELL_BREAK, ''],
             in_array($name, self::BLOCK_ELEMENTS, true) => [' ', ' '],
             default => ['', ''],
         };
@@ -320,11 +338,11 @@ class BookGenerator
         // Replace all weird Unicode spaces with a normal space
         $value = preg_replace('/[\\x{202F}\\x{00A0}\\x{2000}-\\x{200B}\\x{205F}\\x{3000}]/u', ' ', $value);
 
-        $escapes = [
-            "'" => "\\'",
-            '​—' => '-',
-        ];
-        return "'" . str_replace(array_keys($escapes), array_values($escapes), $value) . "'";
+        $value = str_replace('​—', '-', $value);
+        if (strpbrk($value, "\n\t") !== false) {
+            return '"' . addcslashes($value, "\\\"\$\n\t") . '"';
+        }
+        return "'" . str_replace("'", "\\'", $value) . "'";
     }
 
     private function arrayToPhpCode(array $array, bool $quoteKeys = false, int $indent = 2): string
