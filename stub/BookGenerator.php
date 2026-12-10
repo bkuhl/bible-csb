@@ -156,7 +156,8 @@ class BookGenerator
         }
     }
 
-    // Placeholders survive whitespace normalisation, then become "\n" and "\t" so tables keep their layout.
+    // Placeholders survive whitespace normalisation. Table rows become "\n" to match read.csbible.com,
+    // which shows each row on its own line with a plain space between cells.
     private const ROW_BREAK = "\x01";
     private const CELL_BREAK = "\x02";
 
@@ -168,7 +169,7 @@ class BookGenerator
         $text = preg_replace('/\x01[\x01\x02]*/', "\x01", $text);
         $text = preg_replace('/\x02+/', "\x02", $text);
         $text = trim($text, "\x01\x02 ");
-        return strtr($text, [self::ROW_BREAK => "\n", self::CELL_BREAK => "\t"]);
+        return strtr($text, [self::ROW_BREAK => "\n", self::CELL_BREAK => ' ']);
     }
 
     private const SKIPPED_ELEMENTS = ['sup', 'psalm', 'speaker', 'supertitle', 'note', 'notereference', 'hr'];
@@ -339,8 +340,8 @@ class BookGenerator
         $value = preg_replace('/[\\x{202F}\\x{00A0}\\x{2000}-\\x{200B}\\x{205F}\\x{3000}]/u', ' ', $value);
 
         $value = str_replace('​—', '-', $value);
-        if (strpbrk($value, "\n\t") !== false) {
-            return '"' . addcslashes($value, "\\\"\$\n\t") . '"';
+        if (str_contains($value, "\n")) {
+            return '"' . addcslashes($value, "\\\"\$\n") . '"';
         }
         return "'" . str_replace("'", "\\'", $value) . "'";
     }
