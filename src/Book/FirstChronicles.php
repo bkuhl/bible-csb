@@ -1880,7 +1880,7 @@ class FirstChronicles extends Book
                     6 => 'All these men were under their own fathers\' authority for the music in the <span class="smallcaps">Lord</span>\'s temple, with cymbals, harps, and lyres for the service of God\'s temple. Asaph, Jeduthun, and Heman were under the king\'s authority.',
                     7 => 'They numbered 288 together with their relatives who were all trained and skillful in music for the <span class="smallcaps">Lord</span>.',
                     8 => 'They cast lots for their duties, young and old alike, teacher as well as pupil.',
-                    9 => "The first lot for Asaph fell to Joseph, his sons, and his relatives — 12\nto Gedaliah the second: him, his relatives, and his sons — 12",
+                    9 => "The first lot for Asaph fell to Joseph, his sons, and his relatives —\n12\nto Gedaliah the second: him, his relatives, and his sons — 12",
                     10 => 'the third to Zaccur, his sons, and his relatives — 12',
                     11 => 'the fourth to Izri, his sons, and his relatives — 12',
                     12 => 'the fifth to Nethaniah, his sons, and his relatives — 12',

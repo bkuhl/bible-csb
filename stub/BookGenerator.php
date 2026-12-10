@@ -164,8 +164,6 @@ class BookGenerator
     private function renderTableBreaks(string $text): string
     {
         $text = preg_replace('/ *([\x01\x02]) */', '$1', $text);
-        // A row whose first cell is empty continues the line before it (1 Chr 25:9).
-        $text = str_replace("\x01\x02\x02", "\x02", $text);
         $text = preg_replace('/\x01[\x01\x02]*/', "\x01", $text);
         $text = preg_replace('/\x02+/', "\x02", $text);
         $text = trim($text, "\x01\x02 ");
