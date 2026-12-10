@@ -113,7 +113,7 @@ class Isaiah extends Book
             2 => [
                 'sections' => [
                     1 => 'The City of Peace',
-                    2 => 'The Day of the',
+                    2 => 'The Day of the Lord',
                 ],
                 'verses' => [
                     1 => 'The vision that Isaiah son of Amoz saw concerning Judah and Jerusalem:',
@@ -415,7 +415,7 @@ class Isaiah extends Book
             8 => [
                 'sections' => [
                     1 => 'The Coming Assyrian Invasion',
-                    2 => 'The of Armies, the Only Refuge',
+                    2 => 'The Lord of Armies, the Only Refuge',
                 ],
                 'verses' => [
                     1 => 'Then the <span class="smallcaps">Lord</span> said to me, "Take a large piece of parchment and write on it with an ordinary pen: Maher-shalal-hash-baz.',
@@ -894,7 +894,7 @@ class Isaiah extends Book
             ],
             18 => [
                 'sections' => [
-                    1 => 'The \'s Message to Cush',
+                    1 => 'The Lord\'s Message to Cush',
                 ],
                 'verses' => [
                     1 => 'Woe to the land of buzzing insect wings beyond the rivers of Cush,',
@@ -918,7 +918,7 @@ class Isaiah extends Book
             19 => [
                 'sections' => [
                     1 => 'A Pronouncement against Egypt',
-                    2 => 'Egypt Will Know the',
+                    2 => 'Egypt Will Know the Lord',
                 ],
                 'verses' => [
                     1 => 'A pronouncement concerning Egypt: Look, the <span class="smallcaps">Lord</span> rides on a swift cloud and is coming to Egypt. Egypt\'s worthless idols will tremble before him, and Egypt will lose heart.',
@@ -1289,7 +1289,7 @@ class Isaiah extends Book
             27 => [
                 'sections' => [
                     1 => 'Leviathan Slain',
-                    2 => 'The \'s Vineyard',
+                    2 => 'The Lord\'s Vineyard',
                 ],
                 'verses' => [
                     1 => 'On that day the <span class="smallcaps">Lord</span> with his relentless, large, strong sword will bring judgment on Leviathan, the fleeing serpent — Leviathan, the twisting serpent. He will slay the monster that is in the sea.',
@@ -1451,7 +1451,7 @@ class Isaiah extends Book
             30 => [
                 'sections' => [
                     1 => 'Condemnation of the Egyptian Alliance',
-                    2 => 'The \'s Mercy to Israel',
+                    2 => 'The Lord\'s Mercy to Israel',
                     3 => 'Annihilation of the Assyrians',
                 ],
                 'verses' => [
@@ -1527,7 +1527,7 @@ class Isaiah extends Book
             ],
             31 => [
                 'sections' => [
-                    1 => 'The , the Only Help',
+                    1 => 'The Lord, the Only Help',
                 ],
                 'verses' => [
                     1 => 'Woe to those who go down to Egypt for help and who depend on horses! They trust in the abundance of chariots and in the large number of horsemen. They do not look to the Holy One of Israel, and they do not seek the <span class="smallcaps">Lord</span>.',
@@ -1603,7 +1603,7 @@ class Isaiah extends Book
             ],
             33 => [
                 'sections' => [
-                    1 => 'The Rises Up',
+                    1 => 'The Lord Rises Up',
                 ],
                 'verses' => [
                     1 => 'Woe, you destroyer never destroyed, you traitor never betrayed! When you have finished destroying, you will be destroyed. When you have finished betraying, they will betray you.',
@@ -1739,10 +1739,23 @@ class Isaiah extends Book
                     1 => 'In the fourteenth year of King Hezekiah, King Sennacherib of Assyria attacked all the fortified cities of Judah and captured them.',
                     2 => 'Then the king of Assyria sent his royal spokesman, along with a massive army, from Lachish to King Hezekiah at Jerusalem. The Assyrian stood near the conduit of the upper pool, by the road to Launderer\'s Field.',
                     3 => 'Eliakim son of Hilkiah, who was in charge of the palace, Shebna the court secretary, and Joah son of Asaph, the court historian, came out to him.',
-                    4 => 'The royal spokesman said to them, "Tell Hezekiah:',
+                    4 => 'The royal spokesman said to them, "Tell Hezekiah: The great king, the king of Assyria, says this: What are you relying on?',
+                    5 => 'You think mere words are strategy and strength for war. Who are you now relying on that you have rebelled against me?',
+                    6 => 'Look, you are relying on Egypt, that splintered reed of a staff that will pierce the hand of anyone who grabs it and leans on it. This is how Pharaoh king of Egypt is to all who rely on him.',
+                    7 => 'Suppose you say to me, \'We rely on the <span class="smallcaps">Lord</span> our God.\' Isn\'t he the one whose high places and altars Hezekiah has removed, saying to Judah and Jerusalem, \'You are to worship at this altar\'?',
+                    8 => '"Now make a deal with my master, the king of Assyria. I\'ll give you two thousand horses if you\'re able to supply riders for them!',
+                    9 => 'How then can you drive back a single officer among the least of my master\'s servants? How can you rely on Egypt for chariots and horsemen?',
+                    10 => 'Have I attacked this land to destroy it without the <span class="smallcaps">Lord</span>\'s approval? The <span class="smallcaps">Lord</span> said to me, \'Attack this land and destroy it.\' "',
                     11 => 'Then Eliakim, Shebna, and Joah said to the royal spokesman, "Please speak to your servants in Aramaic, since we understand it. Don\'t speak to us in Hebrew within earshot of the people who are on the wall."',
                     12 => 'But the royal spokesman replied, "Has my master sent me to speak these words to your master and to you, and not to the men who are sitting on the wall, who are destined with you to eat their own excrement and drink their own urine? "',
-                    13 => 'Then the royal spokesman stood and called out loudly in Hebrew:',
+                    13 => 'Then the royal spokesman stood and called out loudly in Hebrew: Listen to the words of the great king, the king of Assyria!',
+                    14 => 'This is what the king says: "Don\'t let Hezekiah deceive you, for he cannot rescue you.',
+                    15 => 'Don\'t let Hezekiah persuade you to rely on the <span class="smallcaps">Lord</span>, saying, \'The <span class="smallcaps">Lord</span> will certainly rescue us! This city will not be handed over to the king of Assyria.\' "',
+                    16 => 'Don\'t listen to Hezekiah, for this is what the king of Assyria says: "Make peace with me and surrender to me. Then every one of you may eat from his own vine and his own fig tree and drink water from his own cistern',
+                    17 => 'until I come and take you away to a land like your own land — a land of grain and new wine, a land of bread and vineyards.',
+                    18 => 'Beware that Hezekiah does not mislead you by saying, \'The <span class="smallcaps">Lord</span> will rescue us.\' Has any one of the gods of the nations rescued his land from the power of the king of Assyria?',
+                    19 => 'Where are the gods of Hamath and Arpad? Where are the gods of Sepharvaim? Have they rescued Samaria from my power?',
+                    20 => 'Who among all the gods of these lands ever rescued his land from my power? So will the <span class="smallcaps">Lord</span> rescue Jerusalem from my power? "',
                     21 => 'But they kept silent; they didn\'t say anything, for the king\'s command was, "Don\'t answer him."',
                     22 => 'Then Eliakim son of Hilkiah, who was in charge of the palace, Shebna the court secretary, and Joah son of Asaph, the court historian, came to Hezekiah with their clothes torn and reported to him the words of the royal spokesman.',
                 ],
@@ -1751,9 +1764,22 @@ class Isaiah extends Book
                     2 => 1,
                     3 => 1,
                     4 => 1,
+                    5 => 1,
+                    6 => 1,
+                    7 => 1,
+                    8 => 1,
+                    9 => 1,
+                    10 => 1,
                     11 => 1,
                     12 => 1,
                     13 => 1,
+                    14 => 1,
+                    15 => 1,
+                    16 => 1,
+                    17 => 1,
+                    18 => 1,
+                    19 => 1,
+                    20 => 1,
                     21 => 1,
                     22 => 1,
                 ],
@@ -1782,6 +1808,11 @@ class Isaiah extends Book
                     13 => 'Where is the king of Hamath, the king of Arpad, the king of the city of Sepharvaim, Hena, or Ivvah? \' "',
                     14 => 'Hezekiah took the letter from the messengers\' hands, read it, then went up to the <span class="smallcaps">Lord</span>\'s temple and spread it out before the <span class="smallcaps">Lord</span>.',
                     15 => 'Then Hezekiah prayed to the <span class="smallcaps">Lord</span>:',
+                    16 => '<span class="smallcaps">Lord</span> of Armies, God of Israel, enthroned between the cherubim, you are God — you alone — of all the kingdoms of the earth. You made the heavens and the earth.',
+                    17 => 'Listen closely, <span class="smallcaps">Lord</span>, and hear; open your eyes, <span class="smallcaps">Lord</span>, and see. Hear all the words that Sennacherib has sent to mock the living God.',
+                    18 => '<span class="smallcaps">Lord</span>, it is true that the kings of Assyria have devastated all these countries and their lands.',
+                    19 => 'They have thrown their gods into the fire, for they were not gods but made from wood and stone by human hands. So they have destroyed them.',
+                    20 => 'Now, <span class="smallcaps">Lord</span> our God, save us from his power so that all the kingdoms of the earth may know that you, <span class="smallcaps">Lord</span>, are God — you alone.',
                     21 => 'Then Isaiah son of Amoz sent a message to Hezekiah: "The <span class="smallcaps">Lord</span>, the God of Israel, says, \'Because you prayed to me about King Sennacherib of Assyria,',
                     22 => 'this is the word the <span class="smallcaps">Lord</span> has spoken against him: Virgin Daughter Zion despises you and scorns you; Daughter Jerusalem shakes her head behind your back.',
                     23 => 'Who is it you have mocked and blasphemed? Against whom have you raised your voice and lifted your eyes in pride? Against the Holy One of Israel!',
@@ -1817,6 +1848,11 @@ class Isaiah extends Book
                     13 => 2,
                     14 => 3,
                     15 => 3,
+                    16 => 3,
+                    17 => 3,
+                    18 => 3,
+                    19 => 3,
+                    20 => 3,
                     21 => 4,
                     22 => 4,
                     23 => 4,
@@ -1988,7 +2024,7 @@ class Isaiah extends Book
             ],
             41 => [
                 'sections' => [
-                    1 => 'The versus the Nations\' Gods',
+                    1 => 'The Lord versus the Nations\' Gods',
                 ],
                 'verses' => [
                     1 => '"Be silent before me, coasts and islands! And let peoples renew their strength. Let them approach; let them testify; let\'s come together for the trial.',
@@ -2183,7 +2219,7 @@ class Isaiah extends Book
             44 => [
                 'sections' => [
                     1 => 'Spiritual Blessing',
-                    2 => 'No God Other Than the',
+                    2 => 'No God Other Than the Lord',
                     3 => 'Restoration of Israel through Cyrus',
                 ],
                 'verses' => [
@@ -2697,7 +2733,7 @@ class Isaiah extends Book
             ],
             55 => [
                 'sections' => [
-                    1 => 'Come to the',
+                    1 => 'Come to the Lord',
                 ],
                 'verses' => [
                     1 => '"Come, everyone who is thirsty, come to the water; and you without silver, come, buy, and eat! Come, buy wine and milk without silver and without cost!',
@@ -2906,7 +2942,7 @@ class Isaiah extends Book
             ],
             60 => [
                 'sections' => [
-                    1 => 'The \'s Glory in Zion',
+                    1 => 'The Lord\'s Glory in Zion',
                 ],
                 'verses' => [
                     1 => 'Arise, shine, for your light has come, and the glory of the <span class="smallcaps">Lord</span> shines over you.',
@@ -3023,7 +3059,7 @@ class Isaiah extends Book
             ],
             63 => [
                 'sections' => [
-                    1 => 'The \'s Day of Vengeance',
+                    1 => 'The Lord\'s Day of Vengeance',
                     2 => 'Remembrance of Grace',
                     3 => 'Israel\'s Prayer',
                 ],
@@ -3104,7 +3140,7 @@ class Isaiah extends Book
             ],
             65 => [
                 'sections' => [
-                    1 => 'The \'s Response',
+                    1 => 'The Lord\'s Response',
                     2 => 'A New Creation',
                 ],
                 'verses' => [

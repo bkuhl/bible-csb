@@ -64,7 +64,7 @@ class Ruth extends Book
                     18 => 'When Naomi saw that Ruth was determined to go with her, she stopped talking to her.',
                     19 => 'The two of them traveled until they came to Bethlehem. When they entered Bethlehem, the whole town was excited about their arrival and the local women exclaimed, "Can this be Naomi? "',
                     20 => '"Don\'t call me Naomi. Call me Mara," she answered, "for the Almighty has made me very bitter.',
-                    21 => 'I went away full, but the <span class="smallcaps">Lord</span> has brought me back empty. Why do you call me Naomi, since the <span class="smallcaps">Lord</span> has opposed 1:21 LXX, Syr, Vg read \'has humiliated\' me, and the Almighty has afflicted me? "',
+                    21 => 'I went away full, but the <span class="smallcaps">Lord</span> has brought me back empty. Why do you call me Naomi, since the <span class="smallcaps">Lord</span> has opposed me, and the Almighty has afflicted me? "',
                     22 => 'So Naomi came back from the territory of Moab with her daughter-in-law Ruth the Moabitess. They arrived in Bethlehem at the beginning of the barley harvest.',
                 ],
                 'versesToSections' => [
@@ -215,7 +215,11 @@ class Ruth extends Book
                     15 => 'He will renew your life and sustain you in your old age. Indeed, your daughter-in-law, who loves you and is better to you than seven sons, has given birth to him."',
                     16 => 'Naomi took the child, placed him on her lap, and became a mother to him.',
                     17 => 'The neighbor women said, "A son has been born to Naomi," and they named him Obed. He was the father of Jesse, the father of David.',
-                    18 => 'Now these are the family records of Perez:',
+                    18 => 'Now these are the family records of Perez: Perez fathered Hezron,',
+                    19 => 'Hezron fathered Ram, Ram fathered Amminadab,',
+                    20 => 'Amminadab fathered Nahshon, Nahshon fathered Salmon,',
+                    21 => 'Salmon fathered Boaz, Boaz fathered Obed,',
+                    22 => 'Obed fathered Jesse, and Jesse fathered David.',
                 ],
                 'versesToSections' => [
                     1 => 1,
@@ -236,6 +240,10 @@ class Ruth extends Book
                     16 => 1,
                     17 => 1,
                     18 => 2,
+                    19 => 2,
+                    20 => 2,
+                    21 => 2,
+                    22 => 2,
                 ],
             ],
         ];

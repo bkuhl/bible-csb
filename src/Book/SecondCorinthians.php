@@ -311,7 +311,7 @@ class SecondCorinthians extends Book
                     15 => 'What agreement does Christ have with Belial? Or what does a believer have in common with an unbeliever?',
                     16 => 'And what agreement does the temple of God have with idols? For we are the temple of the living God, as God said: <otquote>I will dwell</otquote> <otquote>and walk among them,</otquote> <otquote>and I will be their God,</otquote> <otquote>and they will be my people.</otquote>',
                     17 => 'Therefore, <otquote>come out from among them</otquote> and <otquote>be separate, says the Lord;</otquote> <otquote>do not touch any unclean thing,</otquote> <otquote>and I will welcome you.</otquote>',
-                    18 => 'And <otquote>I will be a Father</otquote> to you, <otquote>and</otquote> you will be <otquote>sons<sup class="cross-ref"><a href="#" data-toggle="popover" title="6:18" data-content="Mt 5:9"><i class="cross-ref-icon"/></a></sup></otquote> and daughters <otquote>to me,</otquote> <otquote>says the Lord Almighty.</otquote>',
+                    18 => 'And <otquote>I will be a Father</otquote> to you, <otquote>and</otquote> you will be <otquote>sons</otquote> and daughters <otquote>to me,</otquote> <otquote>says the Lord Almighty.</otquote>',
                 ],
                 'versesToSections' => [
                     1 => 0,

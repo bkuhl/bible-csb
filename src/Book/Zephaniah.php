@@ -40,7 +40,7 @@ class Zephaniah extends Book
         return [
             1 => [
                 'sections' => [
-                    1 => 'The Great Day of the',
+                    1 => 'The Great Day of the Lord',
                 ],
                 'verses' => [
                     1 => 'The word of the <span class="smallcaps">Lord</span> that came to Zephaniah son of Cushi, son of Gedaliah, son of Amariah, son of Hezekiah, in the days of Josiah son of Amon, king of Judah.',

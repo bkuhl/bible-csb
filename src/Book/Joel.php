@@ -41,7 +41,7 @@ class Joel extends Book
             1 => [
                 'sections' => [
                     1 => 'A Plague of Locusts',
-                    2 => 'The Day of the',
+                    2 => 'The Day of the Lord',
                 ],
                 'verses' => [
                     1 => 'The word of the <span class="smallcaps">Lord</span> that came to Joel son of Pethuel:',

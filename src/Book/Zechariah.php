@@ -402,7 +402,7 @@ class Zechariah extends Book
             ],
             10 => [
                 'sections' => [
-                    1 => 'The Restores His People',
+                    1 => 'The Lord Restores His People',
                 ],
                 'verses' => [
                     1 => 'Ask the <span class="smallcaps">Lord</span> for rain in the season of spring rain. The <span class="smallcaps">Lord</span> makes the rain clouds, and he will give them showers of rain and crops in the field for everyone.',
@@ -543,7 +543,7 @@ class Zechariah extends Book
             ],
             14 => [
                 'sections' => [
-                    1 => 'The \'s Triumph and Reign',
+                    1 => 'The Lord\'s Triumph and Reign',
                 ],
                 'verses' => [
                     1 => 'Look, a day belonging to the <span class="smallcaps">Lord</span> is coming when the plunder taken from you will be divided in your presence.',

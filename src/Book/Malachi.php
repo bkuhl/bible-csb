@@ -40,7 +40,7 @@ class Malachi extends Book
         return [
             1 => [
                 'sections' => [
-                    1 => 'The \'s Love for Israel',
+                    1 => 'The Lord\'s Love for Israel',
                     2 => 'Disobedience of the Priests',
                 ],
                 'verses' => [
@@ -80,7 +80,7 @@ class Malachi extends Book
                 'sections' => [
                     1 => 'Warning to the Priests',
                     2 => 'Judah\'s Marital Unfaithfulness',
-                    3 => 'Judgment at the \'s Coming',
+                    3 => 'Judgment at the Lord\'s Coming',
                 ],
                 'verses' => [
                     1 => '"Therefore, this decree is for you priests:',
@@ -169,7 +169,7 @@ class Malachi extends Book
             ],
             4 => [
                 'sections' => [
-                    1 => 'The Day of the',
+                    1 => 'The Day of the Lord',
                     2 => 'A Final Warning',
                 ],
                 'verses' => [
