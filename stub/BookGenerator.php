@@ -94,15 +94,69 @@ class BookGenerator
 
     private function isInsideVerse(\DOMNode $node): bool
     {
-        for ($parent = $node->parentNode; $parent !== null; $parent = $parent->parentNode) {
-            if ($parent->nodeName === 'verse') {
-                return true;
-            }
-        }
-        return false;
+        return $this->closestVerse($node) !== null;
     }
 
-    private const SKIPPED_ELEMENTS =['sup', 'psalm', 'speaker', 'supertitle', 'note', 'notereference', 'hr'];
+    private function closestVerse(\DOMNode $node): ?\DOMNode
+    {
+        for ($parent = $node->parentNode; $parent !== null; $parent = $parent->parentNode) {
+            if ($parent->nodeName === 'verse') {
+                return $parent;
+            }
+        }
+        return null;
+    }
+
+    private function ownVerseRef(\DOMElement $verse): ?\DOMElement
+    {
+        foreach ($verse->getElementsByTagName('sup') as $sup) {
+            if (str_contains($sup->getAttribute('class'), 'verse-ref') && $this->closestVerse($sup)?->isSameNode($verse)) {
+                return $sup;
+            }
+        }
+        return null;
+    }
+
+    private function hasOwnVerseRef(\DOMElement $verse): bool
+    {
+        return $this->ownVerseRef($verse) !== null;
+    }
+
+    /**
+     * The reader displays the verse's own <sup class="verse-ref"> number. A few elements carry a stale
+     * display-number (1 Chr 29:22 is labelled 10) or other attribute names, so that number wins.
+     */
+    private function verseNumber(\DOMElement $verse): int
+    {
+        $verseRef = $this->ownVerseRef($verse);
+        if ($verseRef !== null) {
+            return (int)trim($verseRef->textContent);
+        }
+        foreach (['display-number', 'display'] as $attribute) {
+            if ($verse->hasAttribute($attribute)) {
+                return (int)$verse->getAttribute($attribute);
+            }
+        }
+        $reference = $verse->getAttribute('reference') ?: $verse->getAttribute('id');
+        return (int)substr((string)strrchr($reference, '.'), 1);
+    }
+
+    /**
+     * @param array<int, string> $verses
+     * @param array<int, int> $verseToSection
+     */
+    private function startVerse(int $number, ?int &$currentVerse, array &$verses, array &$verseToSection, int $sectionIndex): void
+    {
+        $currentVerse = $number;
+        if (isset($verses[$number])) {
+            $verses[$number] .= ' ';
+        } else {
+            $verses[$number] = '';
+            $verseToSection[$number] = $sectionIndex;
+        }
+    }
+
+    private const SKIPPED_ELEMENTS = ['sup', 'psalm', 'speaker', 'supertitle', 'note', 'notereference', 'hr'];
 
     private const BLOCK_ELEMENTS = [
         'p', 'poem', 'poemright', 'item', 'cell', 'row', 'list', 'listtable', 'listblockindent',
@@ -149,6 +203,14 @@ class BookGenerator
         }
 
         $name = $node->nodeName;
+        // A verse number can start mid-element (Gen 9:16 sits inside the 9:15 <verse>).
+        if ($name === 'sup' && str_contains($node->getAttribute('class'), 'verse-ref')) {
+            $number = (int)trim($node->textContent);
+            if ($number >= 1 && $number !== $currentVerse) {
+                $this->startVerse($number, $currentVerse, $verses, $verseToSection, $sectionIndex);
+            }
+            return;
+        }
         if (in_array($name, self::SKIPPED_ELEMENTS, true)
             || str_starts_with($name, 'head')
             // Editorial notes such as "[The earliest mss do not include 7:53–8:11.]"
@@ -157,14 +219,14 @@ class BookGenerator
             return;
         }
 
-        if ($name === 'verse' && (int)$node->getAttribute('display-number') >= 1) {
-            $currentVerse = (int)$node->getAttribute('display-number');
-            if (isset($verses[$currentVerse])) {
-                $verses[$currentVerse] .= ' ';
-            } else {
-                $verses[$currentVerse] = '';
-                $verseToSection[$currentVerse] = $sectionIndex;
+        if ($name === 'verse' && $this->verseNumber($node) >= 1) {
+            $number = $this->verseNumber($node);
+            // Verses never run backwards; a lower-labelled fragment without its own number continues the
+            // current verse (e.g. Num 12:8's last sentence is labelled 7).
+            if ($currentVerse !== null && $number < $currentVerse && !$this->hasOwnVerseRef($node)) {
+                $number = $currentVerse;
             }
+            $this->startVerse($number, $currentVerse, $verses, $verseToSection, $sectionIndex);
         }
 
         [$open, $close] = match (true) {
