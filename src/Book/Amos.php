@@ -198,7 +198,7 @@ class Amos extends Book
                 'sections' => [
                     1 => 'Lamentation for Israel',
                     2 => 'Seek God and Live',
-                    3 => 'The Day of the',
+                    3 => 'The Day of the Lord',
                 ],
                 'verses' => [
                     1 => 'Listen to this message that I am singing for you, a lament, house of Israel:',

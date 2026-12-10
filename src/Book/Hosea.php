@@ -233,7 +233,7 @@ class Hosea extends Book
             6 => [
                 'sections' => [
                     1 => 'A Call to Repentance',
-                    2 => 'The \'s First Lament',
+                    2 => 'The Lord\'s First Lament',
                 ],
                 'verses' => [
                     1 => 'Come, let\'s return to the <span class="smallcaps">Lord</span>. For he has torn us, and he will heal us; he has wounded us, and he will bind up our wounds.',
@@ -265,7 +265,7 @@ class Hosea extends Book
             7 => [
                 'sections' => [
                     1 => 'Israel\'s Corruption',
-                    2 => 'The \'s Second Lament',
+                    2 => 'The Lord\'s Second Lament',
                 ],
                 'verses' => [
                     1 => 'when I heal Israel, the iniquity of Ephraim and the crimes of Samaria will be exposed. For they practice fraud; a thief breaks in; a raiding party pillages outside.',
@@ -427,7 +427,7 @@ class Hosea extends Book
             ],
             11 => [
                 'sections' => [
-                    1 => 'The \'s Love for Israel',
+                    1 => 'The Lord\'s Love for Israel',
                 ],
                 'verses' => [
                     1 => 'When Israel was a child, I loved him, and out of Egypt I called my son.',

@@ -370,7 +370,7 @@ class Psalms extends Book
             ],
             11 => [
                 'sections' => [
-                    1 => 'Refuge in the',
+                    1 => 'Refuge in the Lord',
                 ],
                 'verses' => [
                     1 => 'I have taken refuge in the <span class="smallcaps">Lord</span>. How can you say to me, "Escape to the mountains like a bird!',
@@ -481,7 +481,7 @@ class Psalms extends Book
             ],
             16 => [
                 'sections' => [
-                    1 => 'Confidence in the',
+                    1 => 'Confidence in the Lord',
                 ],
                 'verses' => [
                     1 => 'Protect me, God, for I take refuge in you.',
@@ -880,7 +880,7 @@ class Psalms extends Book
             ],
             25 => [
                 'sections' => [
-                    1 => 'Dependence on the',
+                    1 => 'Dependence on the Lord',
                 ],
                 'verses' => [
                     1 => '<span class="smallcaps">Lord</span>, I appeal to you.',
@@ -1030,7 +1030,7 @@ class Psalms extends Book
             ],
             29 => [
                 'sections' => [
-                    1 => 'The Voice of the',
+                    1 => 'The Voice of the Lord',
                 ],
                 'verses' => [
                     1 => 'Ascribe to the <span class="smallcaps">Lord</span>, you heavenly beings, ascribe to the <span class="smallcaps">Lord</span> glory and strength.',
@@ -1235,7 +1235,7 @@ class Psalms extends Book
             ],
             34 => [
                 'sections' => [
-                    1 => 'The Delivers the Righteous',
+                    1 => 'The Lord Delivers the Righteous',
                 ],
                 'verses' => [
                     1 => 'I will bless the <span class="smallcaps">Lord</span> at all times; his praise will always be on my lips.',
@@ -1855,8 +1855,8 @@ class Psalms extends Book
                     1 => 'Zion Exalted',
                 ],
                 'verses' => [
-                    1 => 'The <span class="smallcaps">Lord</span> is great and highly praised in the city of our God.',
-                    2 => 'is the joy of the whole earth. Mount Zion — the summit of Zaphon — is the city of the great King.',
+                    1 => 'The <span class="smallcaps">Lord</span> is great and highly praised in the city of our God. His holy mountain,',
+                    2 => 'rising splendidly, is the joy of the whole earth. Mount Zion — the summit of Zaphon — is the city of the great King.',
                     3 => 'God is known as a stronghold in its citadels.',
                     4 => 'Look! The kings assembled; they advanced together.',
                     5 => 'They looked and froze with fear; they fled in terror.',
@@ -4737,7 +4737,7 @@ class Psalms extends Book
             ],
             111 => [
                 'sections' => [
-                    1 => 'Praise for the \'s Works',
+                    1 => 'Praise for the Lord\'s Works',
                 ],
                 'verses' => [
                     1 => 'Hallelujah! I will praise the <span class="smallcaps">Lord</span> with all my heart in the assembly of the upright and in the congregation.',
@@ -5403,7 +5403,7 @@ class Psalms extends Book
             ],
             121 => [
                 'sections' => [
-                    1 => 'The Our Protector',
+                    1 => 'The Lord Our Protector',
                 ],
                 'verses' => [
                     1 => 'I lift my eyes toward the mountains. Where will my help come from?',
@@ -5472,7 +5472,7 @@ class Psalms extends Book
             ],
             124 => [
                 'sections' => [
-                    1 => 'The Is on Our Side',
+                    1 => 'The Lord Is on Our Side',
                 ],
                 'verses' => [
                     1 => 'If the <span class="smallcaps">Lord</span> had not been on our side — let Israel say —',
@@ -5537,7 +5537,7 @@ class Psalms extends Book
             ],
             127 => [
                 'sections' => [
-                    1 => 'The Blessing of the',
+                    1 => 'The Blessing of the Lord',
                 ],
                 'verses' => [
                     1 => 'Unless the <span class="smallcaps">Lord</span> builds a house, its builders labor over it in vain; unless the <span class="smallcaps">Lord</span> watches over a city, the watchman stays alert in vain.',
@@ -5717,7 +5717,7 @@ class Psalms extends Book
             ],
             135 => [
                 'sections' => [
-                    1 => 'The Is Great',
+                    1 => 'The Lord Is Great',
                 ],
                 'verses' => [
                     1 => 'Hallelujah! Praise the name of the <span class="smallcaps">Lord</span>. Give praise, you servants of the <span class="smallcaps">Lord</span>',
@@ -6226,7 +6226,7 @@ class Psalms extends Book
             ],
             148 => [
                 'sections' => [
-                    1 => 'Creation\'s Praise of the',
+                    1 => 'Creation\'s Praise of the Lord',
                 ],
                 'verses' => [
                     1 => 'Hallelujah! Praise the <span class="smallcaps">Lord</span> from the heavens; praise him in the heights.',
@@ -6290,7 +6290,7 @@ class Psalms extends Book
             ],
             150 => [
                 'sections' => [
-                    1 => 'Praise the',
+                    1 => 'Praise the Lord',
                 ],
                 'verses' => [
                     1 => 'Hallelujah! Praise God in his sanctuary. Praise him in his mighty expanse.',

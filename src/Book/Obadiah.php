@@ -45,7 +45,7 @@ class Obadiah extends Book
                     3 => 'Future Blessing for Israel',
                 ],
                 'verses' => [
-                    1 => 'The vision of Obadiah. Edom\'s Certain Judgment This is what the Lord <span class="smallcaps">God</span> has said about Edom: We have heard a message from the <span class="smallcaps">Lord</span>; an envoy has been sent among the nations: "Rise up, and let\'s go to war against her."',
+                    1 => 'The vision of Obadiah. This is what the Lord <span class="smallcaps">God</span> has said about Edom: We have heard a message from the <span class="smallcaps">Lord</span>; an envoy has been sent among the nations: "Rise up, and let\'s go to war against her."',
                     2 => 'Look, I will make you insignificant among the nations; you will be deeply despised.',
                     3 => 'Your arrogant heart has deceived you, you who live in clefts of the rock in your home on the heights, who say to yourself, "Who can bring me down to the ground? "',
                     4 => 'Though you seem to soar like an eagle and make your nest among the stars, even from there I will bring you down. This is the <span class="smallcaps">Lord</span>\'s declaration.',

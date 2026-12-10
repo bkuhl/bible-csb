@@ -609,7 +609,7 @@ class FirstSamuel extends Book
                     4 => 'When the messengers came to Gibeah, Saul\'s hometown, and told the terms to the people, all wept aloud.',
                     5 => 'Just then Saul was coming in from the field behind his oxen. "What\'s the matter with the people? Why are they weeping? " Saul inquired, and they repeated to him the words of the men from Jabesh.',
                     6 => 'When Saul heard these words, the Spirit of God suddenly came powerfully on him, and his anger burned furiously.',
-                    7 => 'He took a team of oxen, cut them in pieces, and sent them throughout the territory of Israel by messengers who said, "This is what will be done to the ox of anyone who doesn\'t march behind Saul and Samuel. " As a result, the terror of the <span class="smallcaps">Lord</span> fell on the people, and they went out united.',
+                    7 => 'He took a team of oxen, cut them in pieces, and sent them throughout the territory of Israel by messengers who said, "This is what will be done to the ox of anyone who doesn\'t march behind Saul and Samuel." As a result, the terror of the <span class="smallcaps">Lord</span> fell on the people, and they went out united.',
                     8 => 'Saul counted them at Bezek. There were three hundred thousand Israelites and thirty thousand men from Judah.',
                     9 => 'He told the messengers who had come, "Tell this to the men of Jabesh-gilead: \'Deliverance will be yours tomorrow by the time the sun is hot.\' " So the messengers told the men of Jabesh, and they rejoiced.',
                     10 => 'Then the men of Jabesh said to Nahash, "Tomorrow we will come out, and you can do whatever you want to us."',

@@ -164,7 +164,7 @@ class Galatians extends Book
                     5 => 'So then, does God give you the Spirit and work miracles among you by your doing the works of the law? Or is it by believing what you heard —',
                     6 => 'just like Abraham who <otquote>believed God,</otquote> <otquote>and it was credited to him for righteousness</otquote>?',
                     7 => 'You know, then, that those who have faith, these are Abraham\'s sons.',
-                    8 => 'Now the Scripture saw in advance that God would justify the Gentiles by faith and proclaimed the gospel ahead of time to Abraham, saying, <otquote>All the nations <sup class="translate-note"> <a href="#" data-toggle="popover" title="3:8" data-content=" Or \'Gentiles\'"> <i class="translate-note-icon"/> </a> </sup> will be blessed through you.</otquote>',
+                    8 => 'Now the Scripture saw in advance that God would justify the Gentiles by faith and proclaimed the gospel ahead of time to Abraham, saying, <otquote>All the nations will be blessed through you.</otquote>',
                     9 => 'Consequently, those who have faith are blessed with Abraham, who had faith.',
                     10 => 'For all who rely on the works of the law are under a curse, because it is written, <otquote>Everyone who does not do everything written in the book of the law is cursed.</otquote>',
                     11 => 'Now it is clear that no one is justified before God by the law, because <otquote>the righteous will live</otquote> <otquote>by faith.</otquote>',

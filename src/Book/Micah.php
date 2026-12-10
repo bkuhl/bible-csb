@@ -154,7 +154,7 @@ class Micah extends Book
             ],
             4 => [
                 'sections' => [
-                    1 => 'The \'s Rule from Restored Zion',
+                    1 => 'The Lord\'s Rule from Restored Zion',
                     2 => 'From Exile to Victory',
                 ],
                 'verses' => [

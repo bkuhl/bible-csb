@@ -180,7 +180,7 @@ class Judges extends Book
             ],
             3 => [
                 'sections' => [
-                    1 => 'The Tests Israel',
+                    1 => 'The Lord Tests Israel',
                     2 => 'Othniel, the First Judge',
                     3 => 'Ehud',
                     4 => 'Shamgar',
@@ -383,7 +383,7 @@ class Judges extends Book
             6 => [
                 'sections' => [
                     1 => 'Midian Oppresses Israel',
-                    2 => 'The Calls Gideon',
+                    2 => 'The Lord Calls Gideon',
                     3 => 'Gideon Tears Down a Baal Altar',
                     4 => 'The Sign of the Fleece',
                 ],

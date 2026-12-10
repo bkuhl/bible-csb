@@ -2209,7 +2209,7 @@ class Job extends Book
             ],
             38 => [
                 'sections' => [
-                    1 => 'The Speaks',
+                    1 => 'The Lord Speaks',
                 ],
                 'verses' => [
                     1 => 'Then the <span class="smallcaps">Lord</span> answered Job from the whirlwind. He said:',
@@ -2500,7 +2500,7 @@ class Job extends Book
             ],
             42 => [
                 'sections' => [
-                    1 => 'Job Replies to the',
+                    1 => 'Job Replies to the Lord',
                     2 => 'God Restores Job',
                 ],
                 'verses' => [

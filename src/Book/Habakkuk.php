@@ -158,7 +158,7 @@ class Habakkuk extends Book
                     16 => 'I heard, and I trembled within; my lips quivered at the sound. Rottenness entered my bones; I trembled where I stood. Now I must quietly wait for the day of distress to come against the people invading us.',
                     17 => 'Though the fig tree does not bud and there is no fruit on the vines, though the olive crop fails and the fields produce no food, though the flocks disappear from the pen and there are no herds in the stalls,',
                     18 => 'yet I will celebrate in the <span class="smallcaps">Lord</span>; I will rejoice in the God of my salvation!',
-                    19 => 'The <span class="smallcaps">Lord</span> my Lord is my strength; he makes my feet like those of a deer and enables me to walk on mountain heights!',
+                    19 => 'The <span class="smallcaps">Lord</span> my Lord is my strength; he makes my feet like those of a deer and enables me to walk on mountain heights! For the choir director: on stringed instruments.',
                 ],
                 'versesToSections' => [
                     1 => 1,

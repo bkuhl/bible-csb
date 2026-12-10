@@ -170,7 +170,7 @@ class Proverbs extends Book
             ],
             3 => [
                 'sections' => [
-                    1 => 'Trust the',
+                    1 => 'Trust the Lord',
                     2 => 'Wisdom Brings Happiness',
                     3 => 'Treat Others Fairly',
                 ],
@@ -375,7 +375,7 @@ class Proverbs extends Book
                     1 => 'Financial Entanglements',
                     2 => 'Laziness',
                     3 => 'The Malicious Man',
-                    4 => 'What the Hates',
+                    4 => 'What the Lord Hates',
                     5 => 'Warning against Adultery',
                 ],
                 'verses' => [
@@ -1147,7 +1147,7 @@ class Proverbs extends Book
                     8 => 'A bribe seems like a magic stone to its owner; wherever he turns, he succeeds.',
                     9 => 'Whoever conceals an offense promotes love, but whoever gossips about it separates friends.',
                     10 => 'A rebuke cuts into a perceptive person more than a hundred lashes into a fool.',
-                    11 => 'An evil person desires only rebellion; a cruel messenger 17:11 Ps 78:49 will be sent against him.',
+                    11 => 'An evil person desires only rebellion; a cruel messenger will be sent against him.',
                     12 => 'Better for a person to meet a bear robbed of her cubs than a fool in his foolishness.',
                     13 => 'If anyone returns evil for good, evil will never depart from his house.',
                     14 => 'To start a conflict is to release a flood; stop the dispute before it breaks out.',
@@ -2000,7 +2000,7 @@ class Proverbs extends Book
                     1 => 'The Words of Agur',
                 ],
                 'verses' => [
-                    1 => 'The words of Agur son of Jakeh. The pronouncement.',
+                    1 => 'The words of Agur son of Jakeh. The pronouncement. The man\'s oration to Ithiel, to Ithiel and Ucal:',
                     2 => 'I am more stupid than any other person, and I lack a human\'s ability to understand.',
                     3 => 'I have not gained wisdom, and I have no knowledge of the Holy One.',
                     4 => 'Who has gone up to heaven and come down? Who has gathered the wind in his hands? Who has bound up the waters in a cloak? Who has established all the ends of the earth? What is his name, and what is the name of his son — if you know?',
