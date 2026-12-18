@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace BKuhl\BibleCSB;
 
+use BKuhl\BibleCSB\Exception\EmptyChapterException;
 use BKuhl\BibleCSB\Exception\VerseNotFoundException;
 
 class Chapter
@@ -59,17 +60,34 @@ class Chapter
         return count($this->verses);
     }
 
+    /**
+     * @throws EmptyChapterException
+     */
     public function firstVerseNumber(): int
     {
-        return min(array_keys($this->verses));
+        return min($this->verseNumbers());
     }
 
     /**
      * More than verseCount() where the CSB skips a number (Acts 15 ends at 41).
+     *
+     * @throws EmptyChapterException
      */
     public function lastVerseNumber(): int
     {
-        return max(array_keys($this->verses));
+        return max($this->verseNumbers());
+    }
+
+    /**
+     * @return non-empty-list<int>
+     */
+    private function verseNumbers(): array
+    {
+        if ($this->verses === []) {
+            throw new EmptyChapterException($this->number, $this->book);
+        }
+
+        return array_keys($this->verses);
     }
 
     public function hasVerse(int $number): bool

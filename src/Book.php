@@ -5,12 +5,16 @@ declare(strict_types=1);
 namespace BKuhl\BibleCSB;
 
 use BKuhl\BibleCSB\Exception\ChapterNotFoundException;
+use BKuhl\BibleCSB\Exception\EmptyChapterException;
 use BKuhl\ScriptureRanges\Interfaces\BookInterface as ScriptureRangesBookInterface;
 use BKuhl\ScriptureRanges\Interfaces\VerseNumberingInterface;
 
 abstract class Book implements BookInterface, ScriptureRangesBookInterface, VerseNumberingInterface
 {
     private ?array $chapterCache = null;
+
+    /** @var array<int, array{int, int}> First and last verse number by chapter */
+    private array $verseBounds = [];
 
     abstract public function testament(): Testament;
     abstract public function name(): string;
@@ -44,7 +48,7 @@ abstract class Book implements BookInterface, ScriptureRangesBookInterface, Vers
 
     public function firstVerse(int $chapter): int
     {
-        return array_key_first($this->chapterVerses($chapter));
+        return $this->verseBounds($chapter)[0];
     }
 
     /**
@@ -52,7 +56,7 @@ abstract class Book implements BookInterface, ScriptureRangesBookInterface, Vers
      */
     public function lastVerse(int $chapter): int
     {
-        return array_key_last($this->chapterVerses($chapter));
+        return $this->verseBounds($chapter)[1];
     }
 
     /**
@@ -61,6 +65,25 @@ abstract class Book implements BookInterface, ScriptureRangesBookInterface, Vers
     public function hasVerse(int $chapter, int $verse): bool
     {
         return isset($this->chapterVerses($chapter)[$verse]);
+    }
+
+    /**
+     * Cached because scripture-ranges asks for a chapter's bounds many times per range.
+     *
+     * @return array{int, int}
+     */
+    private function verseBounds(int $chapter): array
+    {
+        if (!isset($this->verseBounds[$chapter])) {
+            $numbers = array_keys($this->chapterVerses($chapter));
+            if ($numbers === []) {
+                throw new EmptyChapterException($chapter, $this);
+            }
+
+            $this->verseBounds[$chapter] = [min($numbers), max($numbers)];
+        }
+
+        return $this->verseBounds[$chapter];
     }
 
     /**

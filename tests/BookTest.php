@@ -8,7 +8,10 @@ use BKuhl\BibleCSB\Book\Acts;
 use BKuhl\BibleCSB\Book\Genesis;
 use BKuhl\BibleCSB\Book\Mark;
 use BKuhl\BibleCSB\BookFactory;
+use BKuhl\BibleCSB\Book;
 use BKuhl\BibleCSB\Exception\ChapterNotFoundException;
+use BKuhl\BibleCSB\Exception\EmptyChapterException;
+use BKuhl\BibleCSB\Testament;
 use PHPUnit\Framework\TestCase;
 
 class BookTest extends TestCase
@@ -56,9 +59,6 @@ class BookTest extends TestCase
         $this->assertSame(50, $mark->lastVerse(9));
     }
 
-    /**
-     * firstVerse() and lastVerse() read the ends of each chapter's verse keys, so the data must keep them sorted.
-     */
     public function testEveryChapterReportsItsLowestAndHighestVerseNumbers(): void
     {
         foreach ((new BookFactory())->makeAll() as $book) {
@@ -93,5 +93,65 @@ class BookTest extends TestCase
         $this->expectException(ChapterNotFoundException::class);
 
         $this->book->lastVerse(999);
+    }
+
+    public function testFirstAndLastVerseDoNotDependOnTheOrderOfTheData(): void
+    {
+        $book = $this->bookWithVerses([3 => 'c', 1 => 'a', 4 => 'd']);
+
+        $this->assertSame(1, $book->firstVerse(1));
+        $this->assertSame(4, $book->lastVerse(1));
+    }
+
+    public function testFirstVerseThrowsForAChapterWithNoVerses(): void
+    {
+        $this->expectException(EmptyChapterException::class);
+        $this->expectExceptionMessage('Test 1 has no verses');
+
+        $this->bookWithVerses([])->firstVerse(1);
+    }
+
+    public function testLastVerseThrowsForAChapterWithNoVerses(): void
+    {
+        $this->expectException(EmptyChapterException::class);
+
+        $this->bookWithVerses([])->lastVerse(1);
+    }
+
+    /**
+     * @param array<int, string> $verses Chapter 1's verses
+     */
+    private function bookWithVerses(array $verses): Book
+    {
+        return new class ($verses) extends Book {
+            public function __construct(private readonly array $verses)
+            {
+            }
+
+            public function testament(): Testament
+            {
+                return Testament::OLD;
+            }
+
+            public function name(): string
+            {
+                return 'Test';
+            }
+
+            public function position(): int
+            {
+                return 0;
+            }
+
+            public function abbreviation(): string
+            {
+                return 'Tst';
+            }
+
+            protected function getChapterData(): array
+            {
+                return [1 => ['sections' => [], 'verses' => $this->verses, 'versesToSections' => []]];
+            }
+        };
     }
 }
