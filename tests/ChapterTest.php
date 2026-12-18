@@ -78,6 +78,19 @@ class ChapterTest extends TestCase
         $this->assertEquals(2, $this->chapter->verseCount());
     }
 
+    public function testFirstAndLastVerseNumbersIgnoreSkippedNumbersAndInsertionOrder(): void
+    {
+        foreach ([3, 1, 4] as $number) {
+            $verse = $this->createStub(Verse::class);
+            $verse->method('number')->willReturn($number);
+            $this->chapter->addVerse($verse);
+        }
+
+        $this->assertSame(3, $this->chapter->verseCount());
+        $this->assertSame(1, $this->chapter->firstVerseNumber());
+        $this->assertSame(4, $this->chapter->lastVerseNumber());
+    }
+
     public function testHasVerse(): void
     {
         $this->assertFalse($this->chapter->hasVerse(1));

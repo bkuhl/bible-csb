@@ -34,6 +34,9 @@ abstract class Book implements BookInterface, ScriptureRangesBookInterface, Vers
         return count($this->getChapterData());
     }
 
+    /**
+     * How many verses the chapter has, not its last verse number: use lastVerse() for that.
+     */
     public function chapterVerseCount(int $chapter): int
     {
         return count($this->chapterVerses($chapter));
@@ -41,7 +44,7 @@ abstract class Book implements BookInterface, ScriptureRangesBookInterface, Vers
 
     public function firstVerse(int $chapter): int
     {
-        return min(array_keys($this->chapterVerses($chapter)));
+        return array_key_first($this->chapterVerses($chapter));
     }
 
     /**
@@ -49,7 +52,7 @@ abstract class Book implements BookInterface, ScriptureRangesBookInterface, Vers
      */
     public function lastVerse(int $chapter): int
     {
-        return max(array_keys($this->chapterVerses($chapter)));
+        return array_key_last($this->chapterVerses($chapter));
     }
 
     /**

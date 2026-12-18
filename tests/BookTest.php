@@ -7,6 +7,8 @@ namespace tests;
 use BKuhl\BibleCSB\Book\Acts;
 use BKuhl\BibleCSB\Book\Daniel;
 use BKuhl\BibleCSB\Book\Genesis;
+use BKuhl\BibleCSB\Book\Mark;
+use BKuhl\BibleCSB\BookFactory;
 use BKuhl\BibleCSB\BookResolver;
 use BKuhl\ScriptureRanges\ScriptureRangeBuilder;
 use BKuhl\BibleCSB\Exception\ChapterNotFoundException;
@@ -47,6 +49,29 @@ class BookTest extends TestCase
 
         $this->assertSame(40, $acts->chapterVerseCount(15));
         $this->assertSame(41, $acts->lastVerse(15));
+    }
+
+    public function testLastVerseAccountsForEverySkippedNumber(): void
+    {
+        $mark = new Mark();
+
+        $this->assertSame(48, $mark->chapterVerseCount(9));
+        $this->assertSame(50, $mark->lastVerse(9));
+    }
+
+    /**
+     * firstVerse() and lastVerse() read the ends of each chapter's verse keys, so the data must keep them sorted.
+     */
+    public function testEveryChapterReportsItsLowestAndHighestVerseNumbers(): void
+    {
+        foreach ((new BookFactory())->makeAll() as $book) {
+            foreach ($book->chapters() as $number => $chapter) {
+                $verseNumbers = array_keys($chapter->verses());
+
+                $this->assertSame(min($verseNumbers), $book->firstVerse($number), "{$book->name()} $number");
+                $this->assertSame(max($verseNumbers), $book->lastVerse($number), "{$book->name()} $number");
+            }
+        }
     }
 
     public function testLastVerseThrowsForAnInvalidChapter(): void

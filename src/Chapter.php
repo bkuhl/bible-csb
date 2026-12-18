@@ -51,9 +51,25 @@ class Chapter
         return $this->verses[$number];
     }
 
+    /**
+     * How many verses the chapter has, not its last verse number: use lastVerseNumber() for that.
+     */
     public function verseCount(): int
     {
         return count($this->verses);
+    }
+
+    public function firstVerseNumber(): int
+    {
+        return min(array_keys($this->verses));
+    }
+
+    /**
+     * More than verseCount() where the CSB skips a number (Acts 15 ends at 41).
+     */
+    public function lastVerseNumber(): int
+    {
+        return max(array_keys($this->verses));
     }
 
     public function hasVerse(int $number): bool

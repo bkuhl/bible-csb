@@ -62,6 +62,9 @@ $book = $chapter1->book(); // Returns the Book object
 
 $verseCount = $chapter1->verseCount(); // Returns number of verses in chapter
 
+$first = $chapter1->firstVerseNumber(); // Returns 1
+$last = $chapter1->lastVerseNumber(); // Returns 31; can exceed verseCount() where the CSB skips a number (Acts 15 has 40 verses and ends at 41)
+
 $verses = $chapter1->verses(); // Returns array of Verse objects
 
 $verse = $chapter1->verse(1); // Returns Verse object for verse 1
