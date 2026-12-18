@@ -6,8 +6,9 @@ namespace BKuhl\BibleCSB;
 
 use BKuhl\BibleCSB\Exception\ChapterNotFoundException;
 use BKuhl\ScriptureRanges\Interfaces\BookInterface as ScriptureRangesBookInterface;
+use BKuhl\ScriptureRanges\Interfaces\VerseNumberingInterface;
 
-abstract class Book implements BookInterface, ScriptureRangesBookInterface
+abstract class Book implements BookInterface, ScriptureRangesBookInterface, VerseNumberingInterface
 {
     private ?array $chapterCache = null;
 
@@ -35,11 +36,33 @@ abstract class Book implements BookInterface, ScriptureRangesBookInterface
 
     public function chapterVerseCount(int $chapter): int
     {
+        return count($this->chapterVerses($chapter));
+    }
+
+    public function firstVerse(int $chapter): int
+    {
+        return min(array_keys($this->chapterVerses($chapter)));
+    }
+
+    /**
+     * The last verse number, which is more than the verse count where the CSB skips a number (Acts 15 ends at 41).
+     */
+    public function lastVerse(int $chapter): int
+    {
+        return max(array_keys($this->chapterVerses($chapter)));
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private function chapterVerses(int $chapter): array
+    {
         $chapterData = $this->getChapterData();
         if (!isset($chapterData[$chapter])) {
             throw new ChapterNotFoundException($chapter, $this);
         }
-        return count($chapterData[$chapter]['verses']);
+
+        return $chapterData[$chapter]['verses'];
     }
 
     public function chapter(int $number): Chapter
