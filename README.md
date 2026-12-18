@@ -49,6 +49,13 @@ $chapterCount = $genesis->chapterCount(); // Returns 50
 $chapters = $genesis->chapters(); // Returns array of Chapter objects
 
 $chapter1 = $genesis->chapter(1); // Returns Chapter object for Genesis 1
+
+// The CSB skips some verse numbers, so a chapter's verse count isn't always its last verse
+$acts = $bookFactory->make(BookEnum::ACTS);
+$acts->chapterVerseCount(15); // Returns 40
+$acts->firstVerse(15); // Returns 1
+$acts->lastVerse(15); // Returns 41
+$acts->hasVerse(15, 34); // Returns false
 ```
 
 ### Working with Chapters
@@ -125,3 +132,28 @@ $genesis = $bookFactory->make(BookEnum::GENESIS);
 $verseText = $genesis->verse(1); // Returns the text of verse 1 from any chapter
 ```
 
+## Scripture Ranges
+
+Books work with [bkuhl/scripture-ranges](https://github.com/bkuhl/scripture-ranges). Pass a `BookResolver` to its builder to name books by `BookEnum`, position or abbreviation. In Laravel, the service provider binds a builder that already has one.
+
+Books tell the library which verse numbers the CSB skips. Whole chapters end on their real last verse, and excluding a skipped number removes nothing. Ranges can also run across books:
+
+```php
+use BKuhl\BibleCSB\BookEnum;
+use BKuhl\BibleCSB\BookResolver;
+use BKuhl\ScriptureRanges\ScriptureRangeBuilder;
+
+(new ScriptureRangeBuilder([new BookResolver()]))
+    ->with(BookEnum::ACTS, 15)
+    ->build()
+    ->reference(); // "Acts 15", covering 15:1-41
+
+(new ScriptureRangeBuilder([new BookResolver()]))
+    ->with(BookEnum::DANIEL, 6, 2, toBook: BookEnum::JONAH)
+    ->build()
+    ->reference(); // "Daniel 6-Jonah 2"
+```
+
+A builder adds every `with()` to the same collection, so start a new one for each collection.
+
+See its README for exclusions, reference styles and consecutive chapters.

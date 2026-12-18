@@ -56,6 +56,14 @@ abstract class Book implements BookInterface, ScriptureRangesBookInterface, Vers
     }
 
     /**
+     * False for a number the CSB skips (Acts 15:34), though it falls between firstVerse() and lastVerse().
+     */
+    public function hasVerse(int $chapter, int $verse): bool
+    {
+        return isset($this->chapterVerses($chapter)[$verse]);
+    }
+
+    /**
      * @return array<int, string>
      */
     private function chapterVerses(int $chapter): array

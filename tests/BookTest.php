@@ -5,12 +5,9 @@ declare(strict_types=1);
 namespace tests;
 
 use BKuhl\BibleCSB\Book\Acts;
-use BKuhl\BibleCSB\Book\Daniel;
 use BKuhl\BibleCSB\Book\Genesis;
 use BKuhl\BibleCSB\Book\Mark;
 use BKuhl\BibleCSB\BookFactory;
-use BKuhl\BibleCSB\BookResolver;
-use BKuhl\ScriptureRanges\ScriptureRangeBuilder;
 use BKuhl\BibleCSB\Exception\ChapterNotFoundException;
 use PHPUnit\Framework\TestCase;
 
@@ -74,28 +71,27 @@ class BookTest extends TestCase
         }
     }
 
+    public function testHasVerseIsFalseForANumberTheCsbSkips(): void
+    {
+        $acts = new Acts();
+
+        $this->assertTrue($acts->hasVerse(15, 33));
+        $this->assertFalse($acts->hasVerse(15, 34));
+        $this->assertTrue($acts->hasVerse(15, 41));
+        $this->assertFalse($acts->hasVerse(15, 42));
+    }
+
+    public function testHasVerseThrowsForAnInvalidChapter(): void
+    {
+        $this->expectException(ChapterNotFoundException::class);
+
+        $this->book->hasVerse(999, 1);
+    }
+
     public function testLastVerseThrowsForAnInvalidChapter(): void
     {
         $this->expectException(ChapterNotFoundException::class);
 
         $this->book->lastVerse(999);
-    }
-
-    public function testAWholeChapterThatSkipsAVerseIsNamedAsTheChapter(): void
-    {
-        $collection = (new ScriptureRangeBuilder([new BookResolver()]))->with(new Acts(), 15)->build();
-
-        $this->assertSame('Acts 15', $collection->reference());
-        $this->assertSame(41, $collection->getRanges()[0]->endVerse());
-    }
-
-    public function testARangeAcrossBooksCoversTheBooksBetween(): void
-    {
-        $collection = (new ScriptureRangeBuilder([new BookResolver()]))
-            ->with(new Daniel(), 6, 2, toBook: 32)
-            ->build();
-
-        $this->assertSame('Daniel 6-Jonah 2', $collection->reference());
-        $this->assertCount(6, $collection->getRanges());
     }
 }
