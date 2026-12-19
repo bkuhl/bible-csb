@@ -131,16 +131,13 @@ class Chapter
         $reflection = new \ReflectionClass($this);
         
         $numberProperty = $reflection->getProperty('number');
-        $numberProperty->setAccessible(true);
         $numberProperty->setValue($this, $data['chapterNumber']);
 
         $bookProperty = $reflection->getProperty('book');
-        $bookProperty->setAccessible(true);
         $bookProperty->setValue($this, $book);
 
         // Copy verses from the reconstructed chapter
         $versesProperty = $reflection->getProperty('verses');
-        $versesProperty->setAccessible(true);
         $versesProperty->setValue($this, $reconstructedChapter->verses());
     }
 } 

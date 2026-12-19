@@ -6,6 +6,7 @@ namespace tests;
 
 use BKuhl\BibleCSB\Book\Acts;
 use BKuhl\BibleCSB\Book\Genesis;
+use BKuhl\BibleCSB\Book\Luke;
 use BKuhl\BibleCSB\Book\Mark;
 use BKuhl\BibleCSB\LegacyRangeLoader;
 use BKuhl\ScriptureRanges\ScriptureRange;
@@ -54,5 +55,32 @@ class LegacyRangeLoaderTest extends TestCase
         $saved = ['start' => ['book' => 1, 'chapter' => 1, 'verse' => 5], 'end' => ['book' => 1, 'chapter' => 2]];
 
         $this->assertEquals(ScriptureRange::fromArray($saved, $genesis), LegacyRangeLoader::fromArray($saved, $genesis));
+    }
+
+    public function testAVerseCountTheCsbSkipsStepsBackToTheVerseBefore(): void
+    {
+        $luke = new Luke();
+        $saved = [
+            'start' => ['book' => 42, 'chapter' => 17],
+            'end' => ['book' => 42, 'chapter' => 17],
+            'exclude' => [['start' => ['chapter' => 17, 'verse' => 30], 'end' => ['chapter' => 17]]],
+        ];
+
+        $range = LegacyRangeLoader::fromArray($saved, $luke);
+
+        $this->assertSame(35, $range->endVerse());
+        $this->assertSame(35, $range->exclusions()[0]['endVerse']);
+        $this->assertSame('Luke 17:1-35', $range->reference());
+    }
+
+    public function testLoadingAMigratedArrayAgainChangesNothing(): void
+    {
+        foreach ([[new Acts(), 15], [new Genesis(), 1], [new Luke(), 17]] as [$book, $chapter]) {
+            $saved = ['start' => ['book' => $book->position(), 'chapter' => $chapter], 'end' => ['book' => $book->position(), 'chapter' => $chapter]];
+
+            $migrated = LegacyRangeLoader::fromArray($saved, $book)->toArray();
+
+            $this->assertSame($migrated, LegacyRangeLoader::fromArray($migrated, $book)->toArray(), "{$book->name()} $chapter");
+        }
     }
 }

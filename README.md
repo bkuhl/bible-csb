@@ -158,9 +158,9 @@ A builder adds every `with()` to the same collection, so start a new one for eac
 
 See its README for exclusions, reference styles and consecutive chapters.
 
-### Upgrading to 1.3
+### Upgrading to bible-csb 1.3
 
-Before 1.3, books didn't tell scripture-ranges which verse numbers the CSB skips, so it took a chapter's verse count as its last verse. In the chapters below, a whole chapter stopped short of its last verse. 1.3 fixes that, but it changes how saved ranges load.
+Before bible-csb 1.3, whatever scripture-ranges version you used, books didn't tell scripture-ranges which verse numbers the CSB skips, so it took a chapter's verse count as its last verse. In the chapters below, a whole chapter stopped short of its last verse. 1.3 fixes that, but it changes how saved ranges load.
 
 `ScriptureRange::toArray()` leaves out an end verse that ends its chapter. Arrays saved before 1.3 left out an end verse equal to the verse count. `ScriptureRange::fromArray()` now reads a missing end verse as the last verse, so in these chapters a saved range or exclusion that ended on the verse count now runs to the last verse:
 
@@ -191,4 +191,6 @@ $range = LegacyRangeLoader::fromArray($saved, $acts); // Acts 15:1-40, as saved 
 $range->toArray(); // ['end' => ['chapter' => 15, 'verse' => 40, ...], ...]
 ```
 
-Arrays saved with 1.3 or later load with `ScriptureRange::fromArray()`. Loading them with `LegacyRangeLoader` would cut a range that runs to a chapter's last verse back to its verse count.
+In Luke 17 the verse count, 36, is the number the CSB skips, so `LegacyRangeLoader` ends those ranges at 35, the last verse that exists before it.
+
+An old array can't be told apart from one saved by 1.3 or later, so load only arrays saved before you upgraded. Migrate them once, before saving any new ranges. Loading an array the loader has already migrated changes nothing, but loading one first saved by 1.3 cuts a range that runs to a chapter's last verse back to its verse count. Load arrays saved by 1.3 or later with `ScriptureRange::fromArray()`.
