@@ -157,3 +157,38 @@ use BKuhl\ScriptureRanges\ScriptureRangeBuilder;
 A builder adds every `with()` to the same collection, so start a new one for each collection.
 
 See its README for exclusions, reference styles and consecutive chapters.
+
+### Upgrading to 1.3
+
+Before 1.3, books didn't tell scripture-ranges which verse numbers the CSB skips, so it took a chapter's verse count as its last verse. In the chapters below, a whole chapter stopped short of its last verse. 1.3 fixes that, but it changes how saved ranges load.
+
+`ScriptureRange::toArray()` leaves out an end verse that ends its chapter. Arrays saved before 1.3 left out an end verse equal to the verse count. `ScriptureRange::fromArray()` now reads a missing end verse as the last verse, so in these chapters a saved range or exclusion that ended on the verse count now runs to the last verse:
+
+| Chapter | Verse count | Last verse | Skipped |
+|---|---|---|---|
+| Matthew 17 | 26 | 27 | 21 |
+| Matthew 18 | 34 | 35 | 11 |
+| Matthew 23 | 38 | 39 | 14 |
+| Mark 7 | 36 | 37 | 16 |
+| Mark 9 | 48 | 50 | 44, 46 |
+| Mark 11 | 32 | 33 | 26 |
+| Mark 15 | 46 | 47 | 28 |
+| Luke 17 | 36 | 37 | 36 |
+| Luke 23 | 55 | 56 | 17 |
+| John 5 | 46 | 47 | 4 |
+| Acts 8 | 39 | 40 | 37 |
+| Acts 15 | 40 | 41 | 34 |
+| Acts 24 | 26 | 27 | 7 |
+| Acts 28 | 30 | 31 | 29 |
+| Romans 16 | 26 | 27 | 24 |
+
+For a range saved as a whole chapter, this restores the verse it was missing. To keep exactly what was saved instead, load old arrays with `LegacyRangeLoader` and save them again. `toArray()` then keeps the end verse wherever it isn't the last:
+
+```php
+use BKuhl\BibleCSB\LegacyRangeLoader;
+
+$range = LegacyRangeLoader::fromArray($saved, $acts); // Acts 15:1-40, as saved before 1.3
+$range->toArray(); // ['end' => ['chapter' => 15, 'verse' => 40, ...], ...]
+```
+
+Arrays saved with 1.3 or later load with `ScriptureRange::fromArray()`. Loading them with `LegacyRangeLoader` would cut a range that runs to a chapter's last verse back to its verse count.
