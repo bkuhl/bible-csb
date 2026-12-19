@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace BKuhl\BibleCSB;
 
+use BKuhl\BibleCSB\Exception\EmptyChapterException;
 use BKuhl\BibleCSB\Exception\VerseNotFoundException;
 
 class Chapter
@@ -51,9 +52,42 @@ class Chapter
         return $this->verses[$number];
     }
 
+    /**
+     * How many verses the chapter has, not its last verse number: use lastVerseNumber() for that.
+     */
     public function verseCount(): int
     {
         return count($this->verses);
+    }
+
+    /**
+     * @throws EmptyChapterException
+     */
+    public function firstVerseNumber(): int
+    {
+        return min($this->verseNumbers());
+    }
+
+    /**
+     * More than verseCount() where the CSB skips a number (Acts 15 ends at 41).
+     *
+     * @throws EmptyChapterException
+     */
+    public function lastVerseNumber(): int
+    {
+        return max($this->verseNumbers());
+    }
+
+    /**
+     * @return non-empty-list<int>
+     */
+    private function verseNumbers(): array
+    {
+        if ($this->verses === []) {
+            throw new EmptyChapterException($this->number, $this->book);
+        }
+
+        return array_keys($this->verses);
     }
 
     public function hasVerse(int $number): bool
@@ -97,16 +131,13 @@ class Chapter
         $reflection = new \ReflectionClass($this);
         
         $numberProperty = $reflection->getProperty('number');
-        $numberProperty->setAccessible(true);
         $numberProperty->setValue($this, $data['chapterNumber']);
 
         $bookProperty = $reflection->getProperty('book');
-        $bookProperty->setAccessible(true);
         $bookProperty->setValue($this, $book);
 
         // Copy verses from the reconstructed chapter
         $versesProperty = $reflection->getProperty('verses');
-        $versesProperty->setAccessible(true);
         $versesProperty->setValue($this, $reconstructedChapter->verses());
     }
 } 

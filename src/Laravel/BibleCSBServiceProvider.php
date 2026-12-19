@@ -18,7 +18,7 @@ class BibleCSBServiceProvider extends ServiceProvider
         });
 
         $this->app->bind(ScriptureRangeBuilder::class, function ($app) {
-            return new ScriptureRangeBuilder($app->make(BookResolver::class));
+            return new ScriptureRangeBuilder([$app->make(BookResolver::class)]);
         });
     }
 

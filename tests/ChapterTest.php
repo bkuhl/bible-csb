@@ -6,6 +6,7 @@ namespace tests;
 
 use BKuhl\BibleCSB\BookInterface;
 use BKuhl\BibleCSB\Chapter;
+use BKuhl\BibleCSB\Exception\EmptyChapterException;
 use BKuhl\BibleCSB\Exception\VerseNotFoundException;
 use BKuhl\BibleCSB\Verse;
 use PHPUnit\Framework\TestCase;
@@ -76,6 +77,34 @@ class ChapterTest extends TestCase
 
         $this->chapter->addVerse($verse2);
         $this->assertEquals(2, $this->chapter->verseCount());
+    }
+
+    public function testFirstAndLastVerseNumbersIgnoreSkippedNumbersAndInsertionOrder(): void
+    {
+        foreach ([3, 1, 4] as $number) {
+            $verse = $this->createStub(Verse::class);
+            $verse->method('number')->willReturn($number);
+            $this->chapter->addVerse($verse);
+        }
+
+        $this->assertSame(3, $this->chapter->verseCount());
+        $this->assertSame(1, $this->chapter->firstVerseNumber());
+        $this->assertSame(4, $this->chapter->lastVerseNumber());
+    }
+
+    public function testFirstVerseNumberThrowsForAChapterWithNoVerses(): void
+    {
+        $this->expectException(EmptyChapterException::class);
+        $this->expectExceptionMessage('Genesis 1 has no verses');
+
+        $this->chapter->firstVerseNumber();
+    }
+
+    public function testLastVerseNumberThrowsForAChapterWithNoVerses(): void
+    {
+        $this->expectException(EmptyChapterException::class);
+
+        $this->chapter->lastVerseNumber();
     }
 
     public function testHasVerse(): void

@@ -89,15 +89,12 @@ class Verse
         $reflection = new \ReflectionClass($this);
         
         $textProperty = $reflection->getProperty('text');
-        $textProperty->setAccessible(true);
         $textProperty->setValue($this, $verse->formattedText());
 
         $numberProperty = $reflection->getProperty('number');
-        $numberProperty->setAccessible(true);
         $numberProperty->setValue($this, $data['verseNumber']);
 
         $chapterProperty = $reflection->getProperty('chapter');
-        $chapterProperty->setAccessible(true);
         $chapterProperty->setValue($this, $chapter);
     }
 }
