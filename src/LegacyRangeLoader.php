@@ -11,8 +11,8 @@ use BKuhl\ScriptureRanges\ScriptureRange;
  * version saved them. Those left out an end verse equal to the chapter's verse count, which
  * ScriptureRange::fromArray() now reads as the last verse: a saved Acts 15:1-40 would load as 15:1-41.
  *
- * Arrays saved since can't be told apart, so only load arrays saved before upgrading. Saving one again
- * with toArray() keeps an end verse that isn't the last, so loading it here a second time changes nothing.
+ * Arrays saved since look the same, and toArray() leaves out an end verse that is the last, so run each
+ * array through here exactly once, before saving new ranges: a second pass cuts Mark 9:30-50 to 9:30-48.
  */
 final class LegacyRangeLoader
 {
@@ -33,20 +33,27 @@ final class LegacyRangeLoader
     private static function withVerses(array $span, Book $book): array
     {
         $span['start']['verse'] ??= 1;
-        $span['end']['verse'] ??= self::lastVerseWithin($book, $span['end']['chapter'], $book->chapterVerseCount($span['end']['chapter']));
+        $span['end']['verse'] ??= self::oldLastVerse($book, $span['start'], $span['end']['chapter']);
 
         return $span;
     }
 
     /**
-     * Luke 17's verse count, 36, is a number the CSB skips, so the old end steps back to verse 35.
+     * The verse count, stepped back to a verse that exists: Luke 17's count, 36, is a number the CSB
+     * skips. A span that starts on that number keeps it, as it did before, rather than ending before it starts.
+     *
+     * @param array{chapter: int, verse: int} $start
      */
-    private static function lastVerseWithin(Book $book, int $chapter, int $verse): int
+    private static function oldLastVerse(Book $book, array $start, int $chapter): int
     {
-        while (!$book->hasVerse($chapter, $verse)) {
+        $count = $book->chapterVerseCount($chapter);
+        $firstVerse = $book->firstVerse($chapter);
+
+        $verse = $count;
+        while ($verse > $firstVerse && !$book->hasVerse($chapter, $verse)) {
             $verse--;
         }
 
-        return $verse;
+        return $start['chapter'] === $chapter && $verse < $start['verse'] ? $count : $verse;
     }
 }

@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace tests;
 
+use BKuhl\BibleCSB\Book;
 use BKuhl\BibleCSB\Book\Acts;
 use BKuhl\BibleCSB\Book\Genesis;
 use BKuhl\BibleCSB\Book\Luke;
 use BKuhl\BibleCSB\Book\Mark;
+use BKuhl\BibleCSB\Exception\EmptyChapterException;
 use BKuhl\BibleCSB\LegacyRangeLoader;
+use BKuhl\BibleCSB\Testament;
 use BKuhl\ScriptureRanges\ScriptureRange;
 use PHPUnit\Framework\TestCase;
 
@@ -73,14 +76,64 @@ class LegacyRangeLoaderTest extends TestCase
         $this->assertSame('Luke 17:1-35', $range->reference());
     }
 
-    public function testLoadingAMigratedArrayAgainChangesNothing(): void
+    public function testAnExplicitEndVerseIsKept(): void
     {
-        foreach ([[new Acts(), 15], [new Genesis(), 1], [new Luke(), 17]] as [$book, $chapter]) {
-            $saved = ['start' => ['book' => $book->position(), 'chapter' => $chapter], 'end' => ['book' => $book->position(), 'chapter' => $chapter]];
+        $mark = new Mark();
+        $saved = ['start' => ['book' => 41, 'chapter' => 9, 'verse' => 30], 'end' => ['book' => 41, 'chapter' => 9, 'verse' => 50]];
 
-            $migrated = LegacyRangeLoader::fromArray($saved, $book)->toArray();
+        $this->assertSame(50, LegacyRangeLoader::fromArray($saved, $mark)->endVerse());
+    }
 
-            $this->assertSame($migrated, LegacyRangeLoader::fromArray($migrated, $book)->toArray(), "{$book->name()} $chapter");
-        }
+    public function testASpanStartingOnLuke17sVerseCountKeepsIt(): void
+    {
+        $luke = new Luke();
+        $saved = [
+            'start' => ['book' => 42, 'chapter' => 17, 'verse' => 36],
+            'end' => ['book' => 42, 'chapter' => 17],
+        ];
+
+        $this->assertSame(36, LegacyRangeLoader::fromArray($saved, $luke)->endVerse());
+
+        $saved = [
+            'start' => ['book' => 42, 'chapter' => 17],
+            'end' => ['book' => 42, 'chapter' => 17, 'verse' => 37],
+            'exclude' => [['start' => ['chapter' => 17, 'verse' => 36], 'end' => ['chapter' => 17]]],
+        ];
+
+        $this->assertSame(36, LegacyRangeLoader::fromArray($saved, $luke)->exclusions()[0]['endVerse']);
+    }
+
+    public function testAChapterWithNoVersesThrows(): void
+    {
+        $book = new class extends Book {
+            public function testament(): Testament
+            {
+                return Testament::OLD;
+            }
+
+            public function name(): string
+            {
+                return 'Test';
+            }
+
+            public function position(): int
+            {
+                return 0;
+            }
+
+            public function abbreviation(): string
+            {
+                return 'Tst';
+            }
+
+            protected function getChapterData(): array
+            {
+                return [1 => ['sections' => [], 'verses' => [], 'versesToSections' => []]];
+            }
+        };
+
+        $this->expectException(EmptyChapterException::class);
+
+        LegacyRangeLoader::fromArray(['start' => ['chapter' => 1], 'end' => ['chapter' => 1]], $book);
     }
 }

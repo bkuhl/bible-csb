@@ -193,4 +193,4 @@ $range->toArray(); // ['end' => ['chapter' => 15, 'verse' => 40, ...], ...]
 
 In Luke 17 the verse count, 36, is the number the CSB skips, so `LegacyRangeLoader` ends those ranges at 35, the last verse that exists before it.
 
-An old array can't be told apart from one saved by 1.3 or later, so load only arrays saved before you upgraded. Migrate them once, before saving any new ranges. Loading an array the loader has already migrated changes nothing, but loading one first saved by 1.3 cuts a range that runs to a chapter's last verse back to its verse count. Load arrays saved by 1.3 or later with `ScriptureRange::fromArray()`.
+An old array can't be told apart from one saved by 1.3 or later, so load only arrays saved before you upgraded, and run each through `LegacyRangeLoader` exactly once, before saving any new ranges. `toArray()` leaves out an end verse that is the chapter's last, so a second pass would cut it back to the verse count: Mark 9:30-50 would become 9:30-48. Load arrays saved by 1.3 or later with `ScriptureRange::fromArray()`.
